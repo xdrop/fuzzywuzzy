@@ -7,4 +7,16 @@ class BugfixTest extends GroovyTestCase {
 
         assert score == 100
     }
+
+    void testIssue106() {
+        String text = "ttttttttt virtuale ggggggggggggvo zizzrztuta mmmmmle"
+
+        assert FuzzySearch.partialRatio(text, "virtuale") == 100
+        assert FuzzySearch.partialRatio("virtuale", text) == 100
+    }
+
+    void testEmptyPartialMatch() {
+        assert FuzzySearch.partialRatio("", "text") == 0
+        assert FuzzySearch.partialRatio("", "") == 0
+    }
 }
