@@ -39,6 +39,11 @@ public class PartialRatio implements Ratio {
 
         }
 
+        // Matching blocks can skip an exact occurrence in repetitive text.
+        if (!shorter.isEmpty() && longer.contains(shorter)) {
+            return 100;
+        }
+
         MatchingBlock[] matchingBlocks = DiffUtils.getMatchingBlocks(shorter, longer);
 
         List<Double> scores = new ArrayList<>();
